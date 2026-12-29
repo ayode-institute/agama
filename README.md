@@ -130,6 +130,10 @@ union record type that lists `review`, `segment`, `checkpoint`, `findings` and
 column. The envelope stayed because it is the reusable part, and the domain
 schemas went to the clients that produce them.
 
+## Configuration files
+
+Topi itself has no user-level configuration file; a tool that needs a client fact takes it as a parameter or a data file. If a Topi tool ever adds user-level configuration, it belongs under `$XDG_CONFIG_HOME/topi/` (default `~/.config/topi/`), with `config.json` as the primary file, following the Antelope convention.
+
 ## Status
 
 `v0.x`, pre-release. The packages are in use and the record envelope is versioned
