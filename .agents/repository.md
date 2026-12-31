@@ -8,7 +8,7 @@ https://ayode.institute
 
 # This repository
 
-Topi holds generic tools that more than one agent host uses, so they live in one
+Agama holds generic tools that more than one agent host uses, so they live in one
 place with one version and one test suite instead of being copied into whichever
 host needed them first.
 

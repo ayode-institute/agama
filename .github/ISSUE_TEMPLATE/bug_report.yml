@@ -11,7 +11,7 @@ body:
     attributes:
       value: |
         Do not report security vulnerabilities here: see
-        [SECURITY.md](https://github.com/ayode-institute/topi/blob/main/SECURITY.md)
+        [SECURITY.md](https://github.com/ayode-institute/agama/blob/main/SECURITY.md)
         for the private channel. Remove credentials and personal data from anything
         you paste.
   - type: textarea

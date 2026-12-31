@@ -6,7 +6,7 @@ Licensed under the MIT License. See LICENSE in the repository root.
 https://ayode.institute
 -->
 
-# topi contributor instructions
+# agama contributor instructions
 
 Read `README.md`. This is a public MIT project of generic tools.
 

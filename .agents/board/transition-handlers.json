@@ -1,6 +1,6 @@
 [
   {
-    "kind": "board-transition-topi",
+    "kind": "board-transition-agama",
     "program": ".agents/board/transition-adaptor.py",
     "ttlSeconds": 120,
     "maxAttempts": 5,

@@ -67,7 +67,7 @@ type GraphQLUsage struct {
 	ConsecutiveUnobserved int
 }
 
-// WithGraphQLObservationOnly opts this Controller into the report-history
+// WithGraphQLObservationOnly opts this Controller into observation-only
 // wiring: the StatusSource supplies core only, and the GraphQL budget is
 // taken from the in-response rateLimit block (with a response-header fallback
 // only while no block has been seen). A zero GraphQL Status from the source
@@ -75,16 +75,15 @@ type GraphQLUsage struct {
 //
 // The default (without this option) keeps the fail-loud behaviour every other
 // consumer relies on: a zero/missing GraphQL Status from the StatusSource is
-// an error, never a silent floor. tools/update-deployment-issues deliberately
-// stays on the default path.
+// an error, never a silent floor. Callers that need strict GraphQL budget
+// accounting stay on the default path.
 func WithGraphQLObservationOnly() Option {
 	return func(c *Controller) { c.graphQLObservationOnly = true }
 }
 
 // ObserveGraphQL records one successful GraphQL response's in-response
-// rateLimit block. It is called by githubsource.Client.GraphQL after Client.do
-// has returned, so it never runs while the controller mutex is held by the
-// request path.
+// rateLimit block. A caller invokes it after its GraphQL request returns, so
+// it never runs while the controller mutex is held by the request path.
 //
 // A block without a positive limit or with no reset instant is not an
 // observation: it is counted and logged through the same path as an absent

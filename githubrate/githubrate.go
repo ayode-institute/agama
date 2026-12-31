@@ -28,8 +28,7 @@ import (
 )
 
 // Settings holds the tunable budget-management parameters. DefaultSettings
-// reproduces the constants tools/update-deployment-issues/main.go carried
-// before this extraction.
+// returns the defaults a caller can tune for its own API budget.
 type Settings struct {
 	// PrimaryReserve is the number of requests held back from the
 	// primary budget as a safety margin.
@@ -55,8 +54,7 @@ type Settings struct {
 	StatusStaleAfter time.Duration
 }
 
-// DefaultSettings returns the constants preserved from
-// tools/update-deployment-issues/main.go's gitHub* constants:
+// DefaultSettings returns the default pacing and budget constants:
 // PrimaryReserve 100, ReadMinInterval 250ms, MutativeMinInterval 1s,
 // SecondaryRetryDelay 1m, ResetPadding 2s, StatusRefreshInterval 50
 // requests, StatusStaleAfter 30s.
@@ -111,18 +109,18 @@ type Status struct {
 
 // StatusSource fetches the current core and GraphQL rate budgets. This
 // package never shells out to `gh` or issues an HTTP request itself to
-// obtain one -- the production implementation lives at the caller (e.g.
-// tools/update-deployment-issues's ghRateLimitStatusSource, which execs
-// `gh api rate_limit` and decodes its caller-specific JSON shape).
+// obtain one -- the production implementation lives at the caller (a caller
+// may exec `gh api rate_limit` through its own StatusSource and decode its
+// caller-specific JSON shape).
 //
 // The three-value shape is deliberately unchanged (an earlier decision
 // D1). What differs is how a zero GraphQL Status is interpreted:
 //
 //   - default Controllers (githubrate.New without
 //     WithGraphQLObservationOnly) treat a zero/missing GraphQL Status as an
-//     error. tools/update-deployment-issues keeps this path so its budget
-//     never silently floors;
-//   - observation-only Controllers (report-history) treat a zero GraphQL
+//     error. Callers that need a strict budget keep this path so it never
+//     silently floors;
+//   - observation-only Controllers treat a zero GraphQL
 //     Status as "the source has no opinion"; GraphQL is paced from the
 //     authoritative in-response rateLimit block (Controller.ObserveGraphQL),
 //     with response headers usable only until the first block, and a
@@ -166,7 +164,7 @@ type Controller struct {
 	requestCount  int
 
 	// GraphQL observation state. graphQLObservationOnly is the
-	// opt-in report-history mode; graphQLBlockObserved marks that the
+	// opt-in observation-only mode; graphQLBlockObserved marks that the
 	// authoritative in-response block has been seen, after which neither a
 	// source snapshot nor response headers may overwrite it;
 	// graphQLHeaderObserved marks that a usable response-header fallback has

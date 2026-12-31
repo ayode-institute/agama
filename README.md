@@ -6,23 +6,24 @@ Licensed under the MIT License. See LICENSE in the repository root.
 https://ayode.institute
 -->
 
-# topi
+# agama
 
-Generic tools an agent host uses — one command (`jcshash`) and three libraries —
-nothing about any particular client's process, roles, repositories or schemas.
+Generic Go utilities shared across ĀYŌDÈ projects — one command (`jcshash`) and
+three libraries — nothing about any particular client's processes, roles,
+repositories or schemas.
 
-`topi` is not an MCP server: it exposes no MCP transport, protocol
+`agama` is not an MCP server: it exposes no MCP transport, protocol
 implementation, tool registry, tool definitions, or executable tool surface.
 `mcpargs` only helps a caller's own MCP handler decode and validate tool-call
 arguments; `activityregistry` only defines a generic record-envelope contract.
 
-![A male topi in Queen Elizabeth National Park, Uganda](https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Topi_%28Damaliscus_lunatus_jimela%29_male.jpg/960px-Topi_%28Damaliscus_lunatus_jimela%29_male.jpg)
+![A male red-headed rock agama](https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Red-headed_Rock_Agama.jpg/960px-Red-headed_Rock_Agama.jpg)
 
-*A male topi (Damaliscus lunatus jimela) in Queen Elizabeth National Park, Uganda; the topi is an East African savanna antelope of the Serengeti–Mara plains and Uganda's grasslands. Photograph: Charles J. Sharp, CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Topi_%28Damaliscus_lunatus_jimela%29_male.jpg).*
+*A male Kenyan rock agama (Agama lionotus) in Lake Nakuru National Park, Kenya; the agama is an African lizard of the family Agamidae. Photograph: Chris_huh, CC BY-SA 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Red-headed_Rock_Agama.jpg).*
 
-`topi` exists so that tools used by more than one agent host live in one place,
+`agama` exists so that utilities used by more than one project live in one place,
 with one version and one test suite, instead of being copied into (or hidden
-inside) the host that happened to need them first.
+inside) the project that happened to need them first.
 
 | Tool | Package / binary | What it provides |
 | --- | --- | --- |
@@ -66,15 +67,15 @@ commands assume a POSIX shell and standard Unix utilities. CI runs the tests on
 Linux.
 
 ```sh
-go install github.com/ayode-institute/topi/cmd/jcshash@latest
+go install github.com/ayode-institute/agama/cmd/jcshash@latest
 ```
 
 The libraries are imported rather than installed:
 
 ```sh
-go get github.com/ayode-institute/topi/activityregistry \
-       github.com/ayode-institute/topi/githubrate \
-       github.com/ayode-institute/topi/mcpargs
+go get github.com/ayode-institute/agama/activityregistry \
+       github.com/ayode-institute/agama/githubrate \
+       github.com/ayode-institute/agama/mcpargs
 ```
 
 ## Commands
@@ -137,7 +138,7 @@ present and at most 128 bytes; `producer`, `subject.ref`, and
 `lifecycle.state` must be non-empty; `payload` must be a non-empty JSON object;
 each reference must have a non-empty `name` and `ref` with unique names; and
 `digest` must be 64 lowercase hex characters over the canonical bytes. The
-digest is SHA-256 over the domain prefix `topi-activity-envelope/v1\n` followed
+digest is SHA-256 over the domain prefix `agama-activity-envelope/v1\n` followed
 by the canonical envelope bytes with `digest` cleared. Canonical form sorts
 object keys, preserves integers via `json.Number`, and disables HTML escaping.
 
@@ -212,13 +213,13 @@ schemas went to the clients that produce them.
 
 ## Configuration files
 
-Topi itself has no user-level configuration file: no command or library reads a
+Agama itself has no user-level configuration file: no command or library reads a
 user config file or environment variable; a tool that needs a client fact takes
 it as a parameter or a data file. Repository-level configuration files in this
 checkout are `.puku.json` (curated paths for puku) and the workflow declarations
 under `.agents/` (`.agents/agents.json`, `.agents/machine.json`, and
-`.agents/board/*.json`). If a Topi tool ever adds user-level configuration, it
-belongs under `$XDG_CONFIG_HOME/topi/` (default `~/.config/topi/`), with
+`.agents/board/*.json`). If an Agama tool ever adds user-level configuration, it
+belongs under `$XDG_CONFIG_HOME/agama/` (default `~/.config/agama/`), with
 `config.json` as the primary file; this is a future convention, not implemented
 today.
 
@@ -236,9 +237,9 @@ that is the whole contract this repository offers for records.
 
 Full API documentation is published on pkg.go.dev:
 
-- [activityregistry](https://pkg.go.dev/github.com/ayode-institute/topi/activityregistry)
-- [githubrate](https://pkg.go.dev/github.com/ayode-institute/topi/githubrate)
-- [mcpargs](https://pkg.go.dev/github.com/ayode-institute/topi/mcpargs)
+- [activityregistry](https://pkg.go.dev/github.com/ayode-institute/agama/activityregistry)
+- [githubrate](https://pkg.go.dev/github.com/ayode-institute/agama/githubrate)
+- [mcpargs](https://pkg.go.dev/github.com/ayode-institute/agama/mcpargs)
 
 Each library package documents every exported package, type, function, and
 method; `mcpargs` and `githubrate` carry runnable examples, and

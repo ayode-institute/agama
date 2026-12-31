@@ -9,7 +9,7 @@ package githubrate_test
 import (
 	"fmt"
 
-	"github.com/ayode-institute/topi/githubrate"
+	"github.com/ayode-institute/agama/githubrate"
 )
 
 // A request is classified by the arguments a caller would pass to the GitHub

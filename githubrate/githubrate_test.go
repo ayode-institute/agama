@@ -19,8 +19,7 @@ var testBaseTime = time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC)
 // literal values, so a wrong constant inside it cannot pass the suite
 // silently -- every other test builds its own custom Settings and would
 // never notice. Values confirmed against
-// tools/update-deployment-issues/main.go's gitHub* constants at this
-// branch's base.
+// documented defaults.
 func TestDefaultSettings(t *testing.T) {
 	t.Parallel()
 
