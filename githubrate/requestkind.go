@@ -70,10 +70,9 @@ func (kind RequestKind) Resource() (Resource, bool) {
 
 // ClassifyGitHubCLIRequest inspects a `gh` CLI argv (as passed to
 // exec.Command) and classifies it into a RequestKind. This is the `gh`
-// CLI-specific classifier used by callers (such as
-// tools/update-deployment-issues) that drive the `gh` binary directly; a
-// caller with its own *http.Request (such as githubsource) classifies from
-// method/path instead and never needs this function.
+// CLI-specific classifier used by callers that drive the `gh` binary directly;
+// a caller with its own *http.Request classifies from method/path instead and
+// never needs this function.
 func ClassifyGitHubCLIRequest(arguments []string) RequestKind {
 	if len(arguments) == 0 {
 		return RequestKindDirect

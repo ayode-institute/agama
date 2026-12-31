@@ -77,7 +77,7 @@ credentials, or sensitive vulnerability information in a public issue. If no
 private reporting channel is documented, ask maintainers to provide one without
 including sensitive details.
 
-## Topi development checks
+## Agama development checks
 
 Run `make check` (gofmt, `go vet`, `go test -count=1 ./...`) and `make build`.
 The tests use no network and no credentials. See [README.md](README.md) for the

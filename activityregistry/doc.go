@@ -20,8 +20,8 @@
 // the read side now live where their meaning does.
 //
 // Keeping the envelope is deliberate. An envelope is the part that is genuinely
-// reusable: it says nothing about review, or vehicles, or anything else, and a
-// consumer that wants a digest-covered, opaque-payload record does not need to
-// restate it. Both `Seal` and `DecodeEnvelope` are here because the digest is only
-// worth having if the same package checks it.
+// reusable: it says nothing about any domain, and a consumer that wants a
+// digest-covered, opaque-payload record does not need to restate it. Both
+// `Seal` and `DecodeEnvelope` are here because the digest is only worth having
+// if the same package checks it.
 package activityregistry

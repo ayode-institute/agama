@@ -10,7 +10,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/ayode-institute/topi/mcpargs"
+	"github.com/ayode-institute/agama/mcpargs"
 )
 
 // Arguments are matched against the target exactly: a key the tool did not

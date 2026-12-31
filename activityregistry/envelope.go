@@ -19,7 +19,7 @@ import (
 // envelopeDigestPrefix domain-separates an envelope digest from any other digest
 // this package computes, so a byte string sealed as one thing cannot verify as
 // another.
-const envelopeDigestPrefix = "topi-activity-envelope/v1\n"
+const envelopeDigestPrefix = "agama-activity-envelope/v1\n"
 
 // EnvelopeVersion is the only envelope version this package accepts.
 const EnvelopeVersion = 2

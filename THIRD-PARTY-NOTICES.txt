@@ -1,4 +1,4 @@
-Third-party components retain their own licenses. The topi MIT grant does not replace these notices.
+Third-party components retain their own licenses. The agama MIT grant does not replace these notices.
 
 github.com/gowebpki/jcs v1.0.2
 ==============================

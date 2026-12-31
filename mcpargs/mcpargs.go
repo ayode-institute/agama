@@ -5,10 +5,10 @@
 // https://ayode.institute
 
 // Package mcpargs decodes caller-supplied MCP tool-call arguments with
-// strict, repository-wide unknown-field rejection.
+// strict unknown-field rejection.
 //
-// Before this package existed, every MCP tool in tools/** decoded its
-// arguments with a plain json.Unmarshal(params.Arguments, &args), which
+// A caller's MCP tool that decodes its arguments with a plain
+// json.Unmarshal(params.Arguments, &args) silently drops fields, which
 // silently drops any field the target struct does not declare. That failure is
 // silent and expensive: a caller passes fields it believes the tool accepts, the
 // tool ignores them, and the work runs in a degraded mode nobody chose. Decode
@@ -129,7 +129,7 @@ func DeclaresNoArguments(inputSchema map[string]any) bool {
 //
 // This closes the gap for zero-argument tools: before it existed, one's
 // handler arm never read params.Arguments at all, so a caller that sent a
-// stray key (e.g. list_suites {"suite":"17"}) got a full, successful result
+// stray key (e.g. list_items {"filter":"17"}) got a full, successful result
 // computed from none of its supplied arguments — the exact silent-discard
 // defect that Decode fixed for every argument-DECLARING tool, but left
 // open for tools that declare none.

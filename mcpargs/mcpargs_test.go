@@ -105,7 +105,7 @@ var zeroArgumentSchemaAbsentProperties = map[string]any{
 var nonEmptySchema = map[string]any{
 	"type": "object",
 	"properties": map[string]any{
-		"suite": map[string]any{"type": "string"},
+		"filter": map[string]any{"type": "string"},
 	},
 }
 
@@ -135,7 +135,7 @@ func TestRejectArgumentsForZeroArgumentToolAcceptsEveryLegitimateNoArgumentsSpel
 	}
 	for name, raw := range spellings {
 		t.Run(name, func(t *testing.T) {
-			if err := RejectArgumentsForZeroArgumentTool("list_suites", zeroArgumentSchema, raw); err != nil {
+			if err := RejectArgumentsForZeroArgumentTool("list_items", zeroArgumentSchema, raw); err != nil {
 				t.Fatalf("expected %s to be accepted for a zero-argument tool, got %v", name, err)
 			}
 		})
@@ -143,14 +143,14 @@ func TestRejectArgumentsForZeroArgumentToolAcceptsEveryLegitimateNoArgumentsSpel
 }
 
 func TestRejectArgumentsForZeroArgumentToolRejectsNonEmptyObject(t *testing.T) {
-	err := RejectArgumentsForZeroArgumentTool("list_suites", zeroArgumentSchema, []byte(`{"suite":"17"}`))
+	err := RejectArgumentsForZeroArgumentTool("list_items", zeroArgumentSchema, []byte(`{"filter":"17"}`))
 	if err == nil {
 		t.Fatal("expected an error for a non-empty object sent to a zero-argument tool")
 	}
-	if !strings.Contains(err.Error(), `invalid arguments for list_suites`) {
+	if !strings.Contains(err.Error(), `invalid arguments for list_items`) {
 		t.Fatalf("expected error to name the tool with the error-family prefix, got %q", err.Error())
 	}
-	if !strings.Contains(err.Error(), `"suite"`) {
+	if !strings.Contains(err.Error(), `"filter"`) {
 		t.Fatalf("expected error to name the offending key, got %q", err.Error())
 	}
 	if !strings.Contains(err.Error(), "accepts no arguments") {
@@ -159,7 +159,7 @@ func TestRejectArgumentsForZeroArgumentToolRejectsNonEmptyObject(t *testing.T) {
 }
 
 func TestRejectArgumentsForZeroArgumentToolNamesEveryOffendingKeySorted(t *testing.T) {
-	err := RejectArgumentsForZeroArgumentTool("list_suites", zeroArgumentSchema, []byte(`{"zebra":1,"apple":2}`))
+	err := RejectArgumentsForZeroArgumentTool("list_items", zeroArgumentSchema, []byte(`{"zebra":1,"apple":2}`))
 	if err == nil {
 		t.Fatal("expected an error for multiple unexpected keys")
 	}
@@ -174,7 +174,7 @@ func TestRejectArgumentsForZeroArgumentToolNamesEveryOffendingKeySorted(t *testi
 }
 
 func TestRejectArgumentsForZeroArgumentToolRejectsNonObjectPayload(t *testing.T) {
-	err := RejectArgumentsForZeroArgumentTool("list_suites", zeroArgumentSchema, []byte(`[1,2]`))
+	err := RejectArgumentsForZeroArgumentTool("list_items", zeroArgumentSchema, []byte(`[1,2]`))
 	if err == nil {
 		t.Fatal("expected an error for a non-object payload")
 	}
@@ -182,7 +182,7 @@ func TestRejectArgumentsForZeroArgumentToolRejectsNonObjectPayload(t *testing.T)
 		t.Fatalf("expected error to describe the JSON kind, got %q", err.Error())
 	}
 
-	err = RejectArgumentsForZeroArgumentTool("list_suites", zeroArgumentSchema, []byte(`"x"`))
+	err = RejectArgumentsForZeroArgumentTool("list_items", zeroArgumentSchema, []byte(`"x"`))
 	if err == nil {
 		t.Fatal("expected an error for a bare string payload")
 	}
@@ -192,10 +192,10 @@ func TestRejectArgumentsForZeroArgumentToolRejectsNonObjectPayload(t *testing.T)
 }
 
 func TestRejectArgumentsForZeroArgumentToolIsInertWhenSchemaDeclaresProperties(t *testing.T) {
-	if err := RejectArgumentsForZeroArgumentTool("run_specs", nonEmptySchema, []byte(`{"suite":"17"}`)); err != nil {
+	if err := RejectArgumentsForZeroArgumentTool("modify_items", nonEmptySchema, []byte(`{"filter":"17"}`)); err != nil {
 		t.Fatalf("expected the guard to be a no-op for a tool whose descriptor declares properties, got %v", err)
 	}
-	if err := RejectArgumentsForZeroArgumentTool("run_specs", nonEmptySchema, []byte(`{"bogus":true}`)); err != nil {
+	if err := RejectArgumentsForZeroArgumentTool("modify_items", nonEmptySchema, []byte(`{"bogus":true}`)); err != nil {
 		t.Fatalf("expected the guard to be a no-op even for an unknown key, since Decode owns unknown-field rejection for argument-declaring tools, got %v", err)
 	}
 }

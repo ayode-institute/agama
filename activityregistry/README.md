@@ -8,7 +8,7 @@ https://ayode.institute
 
 # Activity registry: the envelope only
 
-This package is part of the `topi` module and imports only the Go standard
+This package is part of the `agama` module and imports only the Go standard
 library. It supplies **one generic activity-record envelope** and nothing else.
 Use Go 1.27.4 or newer.
 
@@ -50,9 +50,9 @@ type Envelope struct {
 | each reference has a `name` and a `ref`, and names are unique | an unnamed or duplicated reference |
 | `digest` is 64 lowercase hex characters covering the canonical bytes | a forged or truncated digest |
 
-Everything else is the client's business. The package has no opinion about
-review, vehicles, or any other domain: there is no union record type here, no
-kind list, no producer list, and no vocabulary that only one consumer supplies.
+Everything else is the client's business. The package has no opinion about any
+domain: there is no union record type here, no kind list, no producer list, and
+no vocabulary that only one consumer supplies.
 
 ## Encoding and content integrity
 
@@ -61,7 +61,7 @@ the exact bytes it covers. Canonical form means: object keys sorted, integers
 preserved verbatim (never round-tripped through `float64`), no HTML escaping.
 Sealing twice is idempotent.
 
-The digest is domain-separated by `topi-activity-envelope/v1\n`, so a byte string
+The digest is domain-separated by `agama-activity-envelope/v1\n`, so a byte string
 sealed as an envelope cannot verify as anything else this package might one day
 digest.
 

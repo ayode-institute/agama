@@ -1,4 +1,4 @@
-module github.com/ayode-institute/topi
+module github.com/ayode-institute/agama
 
 go 1.27.4
 

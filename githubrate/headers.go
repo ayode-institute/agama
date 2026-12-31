@@ -14,10 +14,7 @@ import (
 // RateLimitHeaders captures the rate-limit headers GitHub returns on every
 // REST and GraphQL response. Any missing or unparseable header leaves the
 // corresponding field nil rather than a zero value, so "not present" and
-// "present as zero" stay distinguishable. This moved verbatim (in
-// behaviour) from tools/report-history/internal/githubsource/ratelimit.go,
-// which now keeps a type alias to this type -- see that file's doc
-// comment.
+// "present as zero" stay distinguishable.
 type RateLimitHeaders struct {
 	Remaining  *int
 	Reset      *int64

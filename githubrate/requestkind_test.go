@@ -12,10 +12,7 @@ import (
 	"time"
 )
 
-// TestClassifyGitHubCLIRequest migrated from
-// tools/update-deployment-issues/main_test.go's TestClassifyGitHubRequest
-// (P-6): it will not compile once its symbols leave package main, so it
-// moves here against the exported classifier.
+// TestClassifyGitHubCLIRequest covers the exported `gh` CLI argv classifier.
 func TestClassifyGitHubCLIRequest(t *testing.T) {
 	t.Parallel()
 
@@ -46,7 +43,7 @@ func TestClassifyGitHubCLIRequest(t *testing.T) {
 		},
 		{
 			name:      "issue edit",
-			arguments: []string{"issue", "edit", "123", "--add-label", "DEPLOYED-DEV"},
+			arguments: []string{"issue", "edit", "123", "--add-label", "example-label"},
 			want:      RequestKindRESTMutate,
 		},
 		{
@@ -69,10 +66,8 @@ func TestClassifyGitHubCLIRequest(t *testing.T) {
 	}
 }
 
-// TestSustainableIntervalFromRateStatus migrated from
-// tools/update-deployment-issues/main_test.go (P-6): rewritten against the
-// fake clock and the new max(1, ...) semantics (P-1 row 18); its original
-// assertion of ~1s for reserve+10 over a 10s window still holds.
+// TestSustainableIntervalFromRateStatus checks the max(1, ...) spacing
+// semantics against a fake clock: reserve+10 over a 10s window is paced.
 func TestSustainableIntervalFromRateStatus(t *testing.T) {
 	t.Parallel()
 
